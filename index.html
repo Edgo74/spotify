@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billet Festival Spotify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Circular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .ticket-container {
+            background: linear-gradient(135deg, #000000 0%, #121212 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            box-shadow: 0 20px 60px rgba(30, 215, 96, 0.3);
+            border: 2px solid #1DB954;
+        }
+
+        .ticket-main {
+            flex: 1;
+            padding: 60px;
+            position: relative;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+        }
+
+        .spotify-logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 30px;
+        }
+
+        .event-label {
+            color: #1DB954;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .event-title {
+            color: #ffffff;
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .event-subtitle {
+            color: #1DB954;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+
+        .event-details {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .detail-box {
+            background: rgba(29, 185, 84, 0.1);
+            border: 2px solid #1DB954;
+            border-radius: 12px;
+            padding: 20px 35px;
+            flex: 1;
+        }
+
+        .detail-label {
+            color: #1DB954;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .location {
+            color: #b3b3b3;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .decorative-line {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 3px solid #1DB954;
+            border-radius: 50%;
+            opacity: 0.2;
+            top: -100px;
+            right: -100px;
+        }
+
+        .decorative-line2 {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 3px solid #1DB954;
+            border-radius: 50%;
+            opacity: 0.15;
+            bottom: 50px;
+            left: -75px;
+        }
+
+        .ticket-stub {
+            width: 280px;
+            background: #000000;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 3px dashed #1DB954;
+            position: relative;
+        }
+
+        .stub-content {
+            text-align: center;
+            width: 100%;
+        }
+
+        .barcode-container {
+            margin-bottom: 30px;
+        }
+
+        .barcode {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to right, 
+                #1DB954 0%, #1DB954 8%, transparent 8%, transparent 12%,
+                #1DB954 12%, #1DB954 15%, transparent 15%, transparent 18%,
+                #1DB954 18%, #1DB954 20%, transparent 20%, transparent 25%,
+                #1DB954 25%, #1DB954 28%, transparent 28%, transparent 30%,
+                #1DB954 30%, #1DB954 35%, transparent 35%, transparent 38%,
+                #1DB954 38%, #1DB954 42%, transparent 42%, transparent 45%,
+                #1DB954 45%, #1DB954 48%, transparent 48%, transparent 52%,
+                #1DB954 52%, #1DB954 58%, transparent 58%, transparent 60%,
+                #1DB954 60%, #1DB954 62%, transparent 62%, transparent 68%,
+                #1DB954 68%, #1DB954 72%, transparent 72%, transparent 75%,
+                #1DB954 75%, #1DB954 80%, transparent 80%, transparent 82%,
+                #1DB954 82%, #1DB954 88%, transparent 88%, transparent 92%,
+                #1DB954 92%, #1DB954 100%
+            );
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .barcode-number {
+            color: #1DB954;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .stub-info {
+            width: 100%;
+        }
+
+        .stub-label {
+            color: #1DB954;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .stub-value {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .stub-detail {
+            margin-bottom: 20px;
+        }
+
+        .stub-detail-label {
+            color: #666666;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .stub-detail-value {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            background: #1DB954;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .ticket-container {
+                flex-direction: column;
+            }
+
+            .ticket-stub {
+                width: 100%;
+                border-left: none;
+                border-top: 3px dashed #1DB954;
+            }
+
+            .event-title {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket-container">
+        <div class="ticket-main">
+            <div class="decorative-line"></div>
+            <div class="decorative-line2"></div>
+            
+            <!-- Spotify Logo SVG -->
+            <svg class="spotify-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+                <path d="M17.9 10.9C14.7 9 9.4 8.8 6.3 9.7C5.8 9.8 5.3 9.5 5.2 9C5.1 8.5 5.4 8 5.9 7.9C9.4 6.9 15.2 7.1 18.8 9.3C19.3 9.6 19.4 10.2 19.1 10.6C18.8 11.1 18.3 11.2 17.9 10.9ZM17.8 13.7C17.5 14.1 17 14.2 16.7 13.9C14 12.3 10 11.9 6.6 12.9C6.2 13 5.8 12.8 5.7 12.4C5.6 12 5.8 11.6 6.2 11.5C10 10.4 14.4 10.8 17.5 12.6C17.8 12.8 17.9 13.3 17.8 13.7ZM16.6 16.4C16.4 16.7 16 16.8 15.8 16.6C13.5 15.2 10.6 14.9 6.7 15.8C6.4 15.9 6.1 15.7 6 15.4C5.9 15.1 6.1 14.8 6.4 14.7C10.6 13.7 13.8 14.1 16.4 15.7C16.6 15.8 16.7 16.1 16.6 16.4Z" fill="#000000"/>
+            </svg>
+
+            <div class="event-label">Concert en Direct</div>
+            <h1 class="event-title">FESTIVAL<br>SPOTIFY</h1>
+            <h2 class="event-subtitle">Soirée Musicale</h2>
+
+            <div class="event-details">
+                <div class="detail-box">
+                    <div class="detail-label">Date & Heure</div>
+                    <div class="detail-value">15-17 Juin</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Prix</div>
+                    <div class="detail-value">100€</div>
+                </div>
+            </div>
+
+            <div class="location">
+                <strong style="color: #1DB954;">Lieu:</strong><br>
+                Bois de Vincennes<br>
+                75012 Paris<br>
+                France
+            </div>
+        </div>
+
+        <div class="ticket-stub">
+            <div class="stub-content">
+                <!-- Spotify Logo SVG (smaller) -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 20px;">
+                    <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+                    <path d="M17.9 10.9C14.7 9 9.4 8.8 6.3 9.7C5.8 9.8 5.3 9.5 5.2 9C5.1 8.5 5.4 8 5.9 7.9C9.4 6.9 15.2 7.1 18.8 9.3C19.3 9.6 19.4 10.2 19.1 10.6C18.8 11.1 18.3 11.2 17.9 10.9ZM17.8 13.7C17.5 14.1 17 14.2 16.7 13.9C14 12.3 10 11.9 6.6 12.9C6.2 13 5.8 12.8 5.7 12.4C5.6 12 5.8 11.6 6.2 11.5C10 10.4 14.4 10.8 17.5 12.6C17.8 12.8 17.9 13.3 17.8 13.7ZM16.6 16.4C16.4 16.7 16 16.8 15.8 16.6C13.5 15.2 10.6 14.9 6.7 15.8C6.4 15.9 6.1 15.7 6 15.4C5.9 15.1 6.1 14.8 6.4 14.7C10.6 13.7 13.8 14.1 16.4 15.7C16.6 15.8 16.7 16.1 16.6 16.4Z" fill="#000000"/>
+                </svg>
+
+                <div class="barcode-container">
+                    <div class="barcode"></div>
+                    <div class="barcode-number">0123456789</div>
+                </div>
+
+                <div class="stub-info">
+                    <div class="stub-label">Siège</div>
+                    <div class="stub-value">A47</div>
+
+                    <div class="stub-detail">
+                        <div class="stub-detail-label">Rangée</div>
+                        <div class="stub-detail-value">12</div>
+                    </div>
+
+                    <div class="stub-detail">
+                        <div class="stub-detail-label">Porte</div>
+                        <div class="stub-detail-value">C</div>
+                    </div>
+
+                    <div class="stub-detail">
+                        <div class="stub-detail-label">Date</div>
+                        <div class="stub-detail-value">15-17/06</div>
+                    </div>
+                </div>
+
+                <div class="qr-placeholder">QR CODE</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
